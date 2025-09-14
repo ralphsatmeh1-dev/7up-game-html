@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7Up Can Factory</title>
+<style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #e0f7fa; color: #00695c; }
+    button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+    #game-container { margin-top: 50px; }
+    .upgrade { display: block; margin: 10px auto; }
+</style>
+</head>
+<body>
+
+<h1>7Up Can Factory</h1>
+
+<div id="tutorial">
+    <h2>Tutorial</h2>
+    <p>Welcome to the 7Up Can Factory! Click the "Make 7Up Can" button to make cans.</p>
+    <p>Use your cans to buy upgrades to make more cans faster.</p>
+</div>
+
+<div id="game-container">
+    <p>Cans Produced: <span id="score">0</span></p>
+    <button id="makeCan">Make 7Up Can</button>
+
+    <h3>Upgrades</h3>
+    <button class="upgrade" id="upgradeClick">Upgrade Click (+1 can per click) - Cost: 10 cans</button>
+    <button class="upgrade" id="autoMaker">Auto Maker (+1 can/sec) - Cost: 50 cans</button>
+</div>
+
+<script>
+    // Game variables
+    let score = parseInt(localStorage.getItem('score')) || 0;
+    let clickPower = parseInt(localStorage.getItem('clickPower')) || 1;
+    let autoPower = parseInt(localStorage.getItem('autoPower')) || 0;
+
+    const scoreDisplay = document.getElementById('score');
+    const makeCanBtn = document.getElementById('makeCan');
+    const upgradeClickBtn = document.getElementById('upgradeClick');
+    const autoMakerBtn = document.getElementById('autoMaker');
+
+    // Update display
+    function updateDisplay() {
+        scoreDisplay.textContent = score;
+        upgradeClickBtn.textContent = `Upgrade Click (+1 can per click) - Cost: 10 cans`;
+        autoMakerBtn.textContent = `Auto Maker (+1 can/sec) - Cost: 50 cans`;
+    }
+
+    // Save game
+    function saveGame() {
+        localStorage.setItem('score', score);
+        localStorage.setItem('clickPower', clickPower);
+        localStorage.setItem('autoPower', autoPower);
+    }
+
+    // Make can button
+    makeCanBtn.addEventListener('click', () => {
+        score += clickPower;
+        updateDisplay();
+        saveGame();
+    });
+
+    // Upgrade click
+    upgradeClickBtn.addEventListener('click', () => {
+        if(score >= 10) {
+            score -= 10;
+            clickPower += 1;
+            updateDisplay();
+            saveGame();
+        } else {
+            alert('Not enough cans!');
+        }
+    });
+
+    // Auto maker
+    autoMakerBtn.addEventListener('click', () => {
+        if(score >= 50) {
+            score -= 50;
+            autoPower += 1;
+            updateDisplay();
+            saveGame();
+        } else {
+            alert('Not enough cans!');
+        }
+    });
+
+    // Auto increment cans per second
+    setInterval(() => {
+        score += autoPower;
+        updateDisplay();
+        saveGame();
+    }, 1000);
+
+    // Initialize display
+    updateDisplay();
+</script>
+
+</body>
+</html>
